@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Remove /public da URL visível
+RewriteCond %{THE_REQUEST} \s/restaurante/public/ [NC]
+RewriteRule ^(.*)$ /restaurante/$1 [R=301,L]
+
+# Front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# Bloquear arquivos ocultos
+RewriteRule (^|/)\. - [F]

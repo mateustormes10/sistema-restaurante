@@ -1,0 +1,9 @@
+vendor/
+.env
+storage/logs/*
+storage/cache/*
+public/uploads/*
+!public/uploads/.gitkeep
+database/hash.txt
+database/fix_passwords.php
+composer.phar

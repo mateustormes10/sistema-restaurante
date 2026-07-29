@@ -1,0 +1,20 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /restaurante/
+
+    # /restaurante/public/... → /restaurante/... (remove public da URL)
+    RewriteCond %{THE_REQUEST} \s/restaurante/public([\s?/]|$) [NC]
+    RewriteRule ^public/?(.*)$ /restaurante/$1 [R=301,L]
+
+    # Não reprocessar pasta public/
+    RewriteRule ^public/ - [L]
+
+    # Bootstrap da raiz
+    RewriteRule ^index\.php$ - [L]
+
+    # Rewrite interno (URL limpa) → public/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
